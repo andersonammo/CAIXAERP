@@ -1,0 +1,25 @@
+CAIXA NOVA OLÍMPIA - INTEGRAÇÃO AMMO ERP
+
+O caixa foi ajustado para buscar pedidos agrupados no ERP e baixar pagamentos.
+
+Configuração padrão:
+AMMO_ERP_BASE_URL = https://scaling-trout-x57vqq7p4j763v44x-3333.app.github.dev
+AMMO_ERP_TOKEN = ammo-tablet-dev-token
+AMMO_ERP_LOJA_CODIGO = LOJA-NOVA-OLIMPIA
+
+Para alterar pelo console do navegador:
+localStorage.setItem('AMMO_ERP_BASE_URL', 'https://scaling-trout-x57vqq7p4j763v44x-3333.app.github.dev');
+localStorage.setItem('AMMO_ERP_TOKEN', 'ammo-tablet-dev-token');
+localStorage.setItem('AMMO_ERP_LOJA_CODIGO', 'LOJA-NOVA-OLIMPIA');
+
+Fluxo:
+1. Tablet envia pedido ao ERP como Pedido Agrupado.
+2. Caixa entra em Venda Agrupada.
+3. Caixa busca pedidos pendentes no ERP.
+4. Caixa seleciona o pedido com dois cliques.
+5. Caixa recebe o pagamento.
+6. Ao finalizar, baixa o pedido no ERP e mantém o registro no caixa antigo.
+
+Rotas esperadas no ERP:
+GET  /integracoes/caixa/pedidos?lojaCodigo=LOJA-NOVA-OLIMPIA&token=ammo-tablet-dev-token
+POST /integracoes/caixa/pedidos/:id/baixar
